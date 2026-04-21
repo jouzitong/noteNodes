@@ -1,0 +1,14 @@
+flowchart TD
+  A["触发加载请求\n（通常：当前类的定义加载器 或 TCCL）"] --> B["loadClass(name)"]
+  B --> C{"findLoadedClass(name)?\n已加载过？"}
+  C -- "是" --> Z["返回已加载 Class"]
+  C -- "否" --> D{"parent 存在？"}
+  D -- "是" --> E["parent.loadClass(name)"]
+  E --> F{"父加载器是否成功？"}
+  F -- "是" --> Z
+  F -- "否" --> G["本加载器 findClass(name)"]
+  D -- "否" --> G
+  G --> H["读取字节码\n（classpath/jar/网络/加密文件等）"]
+  H --> I["defineClass(...)"]
+  I --> J["Linking: verify/prepare\n（resolve 可能延迟）"]
+  J --> K["返回 Class"]

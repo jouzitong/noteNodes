@@ -1,0 +1,61 @@
+HELP.md
+target/
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/nettyClient/**
+!**/src/test/**
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+### STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+.DS_Store
+
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+*.log.zip
+logs
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+/data/web_log/
+
+### VS Code ###
+.vscode/
+
+### log ###
+*.log
+*.swp
+/rcs-dispatcher/src/test/
+workspace
+
+### config ###
+*-yszhao.yml
+*-rluan.yml
+*-ty.yml
+*-wjzhu.yml
+*-juedi.yml
+*-liuheng.yml
+*-xk.yml
+*-lxq.yml
+.flattened-pom.xml
+
+file/
+soft/
+IDEA-配置/

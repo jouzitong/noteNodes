@@ -1,0 +1,273 @@
+= Java IO 核心知识
+:toc: left
+:toclevels: 2
+:sectnums:
+
+== IO 基础概念
+
+=== IO 是什么
+IO（Input / Output）指程序与外部设备之间进行数据交换的过程。
+
+==== 输入（Input）
+- 数据从外部 → 程序
+- 本质：读取数据
+
+示例：
+- 从文件读取数据（FileInputStream）
+
+==== 输出（Output）
+- 数据从程序 → 外部
+- 本质：写出数据
+
+示例：
+- 写入文件（FileOutputStream）
+
+==== 核心本质
+- IO 本质是数据的流动
+- 可以抽象为：数据源 → 程序 → 数据目标
+
+==== 外部设备范围
+- 文件（磁盘）
+- 网络（Socket）
+- 内存（ByteArray）
+- 控制台（System.in / System.out）
+
+=== 分类方式
+
+==== 按数据流向
+
+===== Input
+- 输入流
+- 用于读取数据
+- 代表：InputStream / Reader
+
+===== Output
+- 输出流
+- 用于写出数据
+- 代表：OutputStream / Writer
+
+==== 按数据类型
+===== 字节流
+- 以 byte 为单位
+- 可以处理所有类型数据（包括二进制）
+
+特点：
+- 通用性强
+- 不涉及编码问题
+
+代表类：
+- InputStream / OutputStream
+
+===== 字符流
+- 以 char 为单位
+- 专门处理文本数据
+
+特点：
+- 涉及字符编码（UTF-8 / GBK）
+- 本质是字节流 + 编码转换
+
+代表类：
+- Reader / Writer
+
+==== 按处理方式
+===== 节点流
+- 直接操作数据源
+- 数据“源头”
+
+示例：
+- FileInputStream
+- FileReader
+
+===== 处理流（包装流）
+- 对节点流进行包装增强
+- 提供额外功能（缓冲、转换等）
+
+示例：
+- BufferedInputStream
+- BufferedReader
+- InputStreamReader
+
+==== 设计思想（重点）
+
+- 使用装饰器模式
+- 可以多层嵌套组合
+
+.示例：
+----
+new BufferedReader(new InputStreamReader(new FileInputStream("a.txt")))
+----
+
+== 字节流（InputStream / OutputStream）
+
+=== 核心类
+- InputStream
+- OutputStream
+
+=== 常见实现
+- FileInputStream / FileOutputStream
+- ByteArrayInputStream / ByteArrayOutputStream
+
+=== 核心方法
+- read()
+- read(byte[])
+- write()
+
+=== 使用场景
+- 图片
+- 视频
+- 二进制文件
+
+== 字符流（Reader / Writer）
+=== 核心类
+- Reader
+- Writer
+
+=== 常见实现
+- FileReader / FileWriter
+- BufferedReader / BufferedWriter
+
+=== 核心问题
+- 编码问题（UTF-8 / GBK）
+- 字符与字节转换
+
+== 缓冲流（重点）
+
+=== 分类
+- BufferedInputStream / BufferedOutputStream
+- BufferedReader / BufferedWriter
+
+=== 核心作用
+- 减少系统调用
+- 提高 IO 性能
+
+=== 原理
+- 内部维护缓冲区（byte[] / char[]）
+
+== 转换流（桥梁）
+
+=== 核心类
+- InputStreamReader
+- OutputStreamWriter
+
+=== 作用
+- 字节流 ⇄ 字符流
+
+=== 重点
+- 编码指定
+
+== 对象流（序列化）
+=== 核心类
+- ObjectInputStream
+- ObjectOutputStream
+
+=== 核心接口
+- Serializable
+
+=== 关键点
+- transient
+- serialVersionUID
+
+=== 序列化流程
+- 写对象
+- 读对象
+
+== 打印流
+=== 核心类
+- PrintStream
+- PrintWriter
+
+=== 特点
+- 自动刷新
+- 格式化输出
+
+== File 类
+=== 基本功能
+- 文件操作
+- 目录操作
+
+=== 常用方法
+- exists()
+- mkdir()
+- listFiles()
+
+=== 路径问题
+- 相对路径
+- 绝对路径
+
+== NIO（重点）
+=== 核心组件
+==== Buffer（缓冲区）
+- ByteBuffer
+- position / limit / capacity
+
+==== Channel（通道）
+- FileChannel
+- SocketChannel
+
+==== Selector（选择器）
+- 多路复用
+- select()
+- register()
+
+=== IO 模型对比
+- 流 vs 缓冲区
+- 阻塞 vs 非阻塞
+
+== AIO（了解）
+=== 特点
+- 异步 IO
+- 回调机制
+
+=== 核心接口
+- CompletionHandler
+
+== BIO / NIO / AIO 对比
+=== BIO
+- 阻塞 IO
+- 一连接一线程
+
+=== NIO
+- 非阻塞
+- 多路复用
+
+=== AIO
+- 异步非阻塞
+- 事件回调
+
+== 零拷贝（重点）
+=== 核心技术
+- sendfile
+- mmap（内存映射）
+
+=== 优势
+- 减少用户态与内核态切换
+- 提升性能
+
+== IO 设计模式
+=== 装饰器模式
+- BufferedXXX
+
+=== 适配器模式
+- InputStreamReader
+
+== 常见面试问题
+- 字节流和字符流区别？
+- Buffered 为什么更快？
+- NIO 为什么比 BIO 高效？
+- Selector 原理？
+- 什么是零拷贝？
+- 序列化有哪些问题？
+- File 和 Path 区别？
+
+== 实战场景
+=== 文件操作
+- 文件复制（多种实现方式）
+- 大文件读取优化
+
+=== 性能优化
+- 缓冲区优化
+- 批量读写
+
+=== 网络通信
+- BIO 实现
+- NIO 实现
