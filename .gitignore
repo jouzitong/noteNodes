@@ -5,7 +5,7 @@ target/
 !**/src/test/**
 !**/src/main/**/target/
 !**/src/test/**/target/
-
+memory/
 ### STS ###
 .apt_generated
 .classpath
